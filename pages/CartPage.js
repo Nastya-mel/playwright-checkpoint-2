@@ -3,10 +3,10 @@ export class CartPage {
     this.page = page;
   }
 
-  async addProduct(name) {
+   async addProduct(name) {
     // BEGIN
     await this.page.getByRole('link', { name }).click();
-    await this.page.waitForURL(/\/products\//);
+    await expect(this.page.getByRole('heading', { name })).toBeVisible();
     await this.page.getByRole('button', { name: 'Add to cart' }).click();
     // END
   }
